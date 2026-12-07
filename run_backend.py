@@ -13,12 +13,12 @@ if __name__ == "__main__":
     print("Starting FoodGene Backend API...")
     print(f"API Title: {app.title}")
     print(f"API Version: {app.version}")
-    print("Listening on http://0.0.0.0:8000")
+    print("Listening on http://127.0.0.1:8000")
     print("API Docs available at http://localhost:8000/docs")
     
     uvicorn.run(
         app,
-        host="0.0.0.0",
+        host="127.0.0.1",
         port=8000,
         reload=False,  # Disable reload to avoid import issues
         log_level="info"

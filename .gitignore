@@ -1,35 +1,58 @@
-# Node
-node_modules/
-npm-debug.log
-
-# Build
-dist/
-build/
-
-# Environment
+# Environment files (keep sanitized templates)
 .env
-.env.local
-.env.production
+.env.*
+!.env.example
+!.env.*.example
 
 # Python
+.venv/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Logs
-logs/
-*.log
+# Node.js and frontend builds
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+dist/
+dist-ssr/
+build/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
 
-# IDE
-.vscode/
-.idea/
+# Local databases and journals
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
 
-# ML model weights
+# Model artifacts
 *.pkl
 *.pt
 *.pth
 *.npz
 *.h5
 
-# OS files
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.temp
+
+# IDE and OS files
+.vscode/
+.idea/
+*.code-workspace
 .DS_Store
 Thumbs.db
+Desktop.ini

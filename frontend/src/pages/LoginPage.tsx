@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { ErrorMessage } from '@/components/ErrorMessage'
 import './LoginPage.css'
 
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000'
+
 export const LoginPage: React.FC = () => {
   const [isSignUp, setIsSignUp] = useState(false)
   const [email, setEmail] = useState('')
@@ -47,7 +49,7 @@ export const LoginPage: React.FC = () => {
     try {
       if (isSignUp) {
         // Sign up flow
-        const response = await fetch('http://localhost:8000/api/auth/signup', {
+        const response = await fetch(`${API_BASE_URL}/api/auth/signup`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password })
@@ -65,7 +67,7 @@ export const LoginPage: React.FC = () => {
         navigate('/diet-type')
       } else {
         // Login flow
-        const response = await fetch('http://localhost:8000/api/auth/login', {
+        const response = await fetch(`${API_BASE_URL}/api/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password })
@@ -164,14 +166,6 @@ export const LoginPage: React.FC = () => {
             >
               {isSignUp ? 'Sign In' : 'Sign Up'}
             </button>
-          </p>
-        </div>
-
-        <div className="demo-info">
-          <p>
-            <strong>Demo Account:</strong><br />
-            Email: demo@foodgene.com<br />
-            Password: demo123
           </p>
         </div>
       </div>

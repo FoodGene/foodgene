@@ -71,22 +71,3 @@
 .toggle-btn:hover {
   color: #0369a1;
 }
-
-.demo-info {
-  background: #dbeafe;
-  border: 1px solid #bfdbfe;
-  border-radius: 0.5rem;
-  padding: 1rem;
-  font-size: 0.875rem;
-  color: #1e40af;
-}
-
-.demo-info p {
-  margin: 0;
-  line-height: 1.6;
-}
-
-.demo-info strong {
-  display: block;
-  margin-bottom: 0.5rem;
-}
