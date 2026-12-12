@@ -1,197 +1,416 @@
-# FoodGene
 
-FoodGene is a prototype nutrition and food-planning application. It combines a React web interface with a FastAPI backend and a separate, optional ML service. The goal is to help users explore meal plans and related food and agriculture concepts; generated nutrition content is informational and is not medical advice.
+# 🥗 FoodGene
 
-## Problem statement
+**An AI-powered nutrition and personalized meal-planning platform.**
 
-Meal planning can be difficult to tailor to dietary preferences, allergies, and calorie targets. FoodGene provides a place to capture preferences, request meal plans, and explore food scanning, crop-yield, and research-summary workflows. Several of the latter workflows are currently demonstrations or placeholders rather than production ML integrations.
+FoodGene is a full-stack application that helps users explore personalized meal plans based on their dietary preferences, nutritional goals, allergies, and lifestyle requirements.
 
-## Features
+Built using React, TypeScript, FastAPI, and generative AI, FoodGene combines an interactive user experience with backend API services and intelligent meal-planning workflows.
 
-- React pages for login, profile and questionnaire workflows, meal planning, food requests, food scanning, crop-yield information, and research summaries.
-- A FastAPI backend with health, authentication, profile, meal-plan, and feature endpoints.
-- OpenAI-backed meal generation when an API key is configured; a sample plan is returned when it is not.
-- Optional SMTP or SendGrid email delivery.
-- SQLite engine initialization and SQLAlchemy models.
-- Separate Python ML/model modules and an optional ML API project.
+---
 
-### Current implementation status
+## 🎯 Problem Statement
 
-Meal plans and user state in the main backend are held in process memory, so they are lost when the backend restarts. Several `/api/v1` endpoints return mock/demo data; their presence does not indicate a production scanner, crop model, or research LLM integration. The standalone ML API cannot currently start because its prediction and health-check router modules are empty. It is not required for the frontend or main backend to start.
+Planning balanced meals while considering individual dietary preferences, calorie requirements, allergies, and lifestyle goals can be time-consuming.
 
-## Technology stack
+FoodGene aims to simplify this experience by bringing personalized nutrition planning, dietary profiling, and AI-assisted meal recommendations into a centralized platform.
 
-- Frontend: React 19, TypeScript, Vite 7, React Router, Axios
-- Backend: Python 3.11, FastAPI, Pydantic, SQLAlchemy, Uvicorn
-- Authentication: JWT (`python-jose`) and Passlib Argon2 hashing
-- Storage: SQLite for database initialization; current account and plan workflows use in-memory state
-- Optional integrations: OpenAI, SMTP, SendGrid
+---
 
-## Architecture
+## ✨ Key Features
 
-```text
-Browser
-  └── React/Vite frontend (localhost:5173)
-        └── HTTP API requests (localhost:8000)
-              └── FastAPI application (backend/app.py)
-                    ├── SQLite/SQLAlchemy initialization
-                    ├── in-memory profile and meal-plan state
-                    └── optional OpenAI and email integrations
+### Personalized Nutrition
 
-Optional, separate ML API project: ml/app.py (port 8001; currently incomplete)
+- User registration and login
+- Personalized dietary profiles
+- Interactive nutrition questionnaire
+- Dietary preferences and allergy management
+- Calorie and macronutrient targets
+
+### AI-Powered Meal Planning
+
+- Personalized seven-day meal plans
+- OpenAI-powered meal generation
+- Individual meal replacement
+- Calorie and macronutrient breakdown
+- Categorized grocery lists
+- Sample meal plans for local exploration
+
+### User Experience
+
+- Interactive nutrition dashboard
+- Responsive web interface
+- Multi-step onboarding questionnaire
+- Downloadable meal plans
+- Email-based meal-plan sharing
+
+### Additional Exploratory Workflows
+
+- Food scanning
+- Food and meal requests
+- Crop-yield information
+- Research summaries
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend
+
+<p>
+<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white"/>
+<img src="https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white"/>
+<img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white"/>
+</p>
+
+### Backend
+
+<p>
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white"/>
+<img src="https://img.shields.io/badge/Pydantic-E92063?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/Uvicorn-203A43?style=for-the-badge"/>
+</p>
+
+### Database & Authentication
+
+<p>
+<img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white"/>
+<img src="https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white"/>
+<img src="https://img.shields.io/badge/Argon2-203A43?style=for-the-badge"/>
+</p>
+
+### AI & Integrations
+
+<p>
+<img src="https://img.shields.io/badge/OpenAI-412991?style=for-the-badge&logo=openai&logoColor=white"/>
+<img src="https://img.shields.io/badge/REST_APIs-0A66C2?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/SMTP-EA4335?style=for-the-badge"/>
+<img src="https://img.shields.io/badge/SendGrid-1A82E2?style=for-the-badge"/>
+</p>
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[React + TypeScript Frontend]
+    B -->|HTTP / REST APIs| C[FastAPI Backend]
+
+    C --> D[Authentication Workflows]
+    C --> E[Profile and Questionnaire]
+    C --> F[Meal Planning]
+    C --> G[Email Services]
+
+    F --> H[OpenAI Integration]
+    F --> I[Sample Meal Plans]
+
+    C --> J[Application State]
+    C --> K[SQLAlchemy / SQLite Layer]
+
+    G --> L[SMTP / SendGrid]
 ```
 
-The Vite development server proxies `/api` requests to the main backend. The frontend API client uses `VITE_API_URL`, which defaults to `http://localhost:8000`.
+The application follows a client-server architecture with a React frontend and a Python-based REST API backend.
 
-## Project structure
+- **Frontend:** User interactions, onboarding, dashboards, and meal-plan visualization.
+- **Backend:** API routing, request validation, authentication workflows, and application logic.
+- **AI integration:** Personalized meal generation and meal replacement.
+- **Application state:** In-memory storage for current user profiles and meal plans.
+- **Database layer:** SQLite initialization and SQLAlchemy models.
+- **External integrations:** Optional AI and email services.
+
+---
+
+## 🔄 Application Workflow
+
+```mermaid
+flowchart LR
+    A[Registration] --> B[Dietary Questionnaire]
+    B --> C[Nutrition Profile]
+    C --> D[Calorie and Macro Targets]
+    D --> E[Meal Generation]
+    E --> F[Personalized Meal Plan]
+    F --> G[Meal Customization]
+    G --> H[Download or Share]
+```
+
+---
+
+## 📁 Project Structure
 
 ```text
 foodgene/
-├── backend/                 # FastAPI app, SQLAlchemy models, auth, tests
-│   ├── api/
-│   ├── core/
-│   ├── tests/
+│
+├── backend/
+│   ├── api/                 # API modules
+│   ├── core/                # Authentication and core logic
+│   ├── services/            # Application services
+│   ├── tests/               # Backend tests
+│   ├── app.py               # FastAPI application
+│   ├── db.py                # Database configuration
+│   ├── schemas.py           # Request and response schemas
 │   └── requirements.txt
-├── frontend/                # React, TypeScript, and Vite application
+│
+├── frontend/
 │   ├── src/
+│   │   ├── components/      # Reusable UI components
+│   │   ├── pages/           # Application pages
+│   │   ├── context/         # React context
+│   │   └── services/        # API integration
 │   ├── tests/
 │   └── package.json
-├── ml/                      # Optional model helpers and separate API project
-│   ├── models/
-│   ├── src/
-│   └── requirements.txt
-├── examples/                # Example request and response data
-├── scripts/                 # Deployment and database helper scripts
-├── tests/                   # Additional project tests
-├── .env.example             # Backend and optional integration template
-├── run_backend.py           # Backend entry point
-├── START.bat / START.ps1    # Windows two-terminal startup helpers
-└── setup.bat / setup.sh     # Dependency setup helpers
+│
+├── ml/                      # Experimental ML modules
+├── examples/                # Example data
+├── scripts/                 # Utility scripts
+├── tests/                   # Project tests
+│
+├── .env.example
+├── run_backend.py
+├── START.bat
+├── START.ps1
+├── setup.bat
+├── setup.sh
+└── README.md
 ```
 
-## Prerequisites
+---
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+Ensure the following tools are installed:
 
 - Python 3.11
-- Node.js 20.19+ or 22.12+ and npm (required by Vite 7)
+- Node.js 20.19+ or 22.12+
+- npm
 - Git
 
-## Setup
+### 1. Clone the Repository
 
-Run commands from the `foodgene` project root.
+```bash
+git clone https://github.com/FoodGene/foodgene.git
+cd foodgene
+```
 
-### Windows
+### 2. Backend Setup
+
+#### Windows
 
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
+
 python -m pip install --upgrade pip
 python -m pip install -r backend\requirements.txt
 
 Copy-Item .env.example .env
-Copy-Item frontend\.env.example frontend\.env
-
-Set-Location frontend
-npm ci
-Set-Location ..
 ```
 
-`setup.bat` performs these setup steps automatically. It does not overwrite existing `.env` files.
+#### macOS / Linux
 
-### macOS/Linux
-
-```sh
+```bash
 python3.11 -m venv .venv
-. .venv/bin/activate
+source .venv/bin/activate
+
 python -m pip install --upgrade pip
 python -m pip install -r backend/requirements.txt
 
 cp .env.example .env
-cp frontend/.env.example frontend/.env
-
-npm --prefix frontend ci
 ```
 
-`setup.sh` performs these setup steps automatically. It does not overwrite existing `.env` files.
+### 3. Frontend Setup
 
-## Environment configuration
-
-Copy the templates to local `.env` files as shown above. Real `.env` files are ignored by Git; sanitized `*.env.example` templates remain trackable.
-
-- `SECRET_KEY`: optional for local development (a temporary random key is used when unset); set a unique random value for deployments. Generate one with `python -c "import secrets; print(secrets.token_urlsafe(32))"`.
-- `ENV`: set to `production` in production; the backend then requires `SECRET_KEY`.
-- `CORS_ORIGINS`: comma-separated allowed browser origins; defaults to the `localhost` and `127.0.0.1` Vite addresses on port 5173.
-- `VITE_API_URL`: frontend API URL; defaults to `http://localhost:8000`.
-- `OPENAI_API_KEY`: optional; without it, meal generation uses the built-in sample plan.
-- `EMAIL_PROVIDER`, `SMTP_SERVER`, `SMTP_PORT`, `SENDER_EMAIL`, `SENDER_PASSWORD`: optional SMTP settings.
-- `SENDGRID_KEY` and `SENDGRID_API_KEY`: optional SendGrid settings used by different existing email routes.
-- `DEV_LOGIN_USERNAME` and `DEV_LOGIN_PASSWORD`: optional credentials for the legacy `/auth/login` endpoint. Leave both unset to keep that endpoint disabled.
-- `DATABASE_URL`: optional SQLAlchemy URL. By default, the database file is resolved beside the project, independent of the current working directory. Local database files are preserved and ignored by Git.
-
-Never commit real credentials. Credentials previously present in a tracked environment template should be rotated; see the security note below.
-
-## Run the application
-
-Start the backend from the project root:
-
-```powershell
-.\.venv\Scripts\python.exe run_backend.py
+```bash
+cd frontend
+npm ci
 ```
 
-Or run Uvicorn directly:
+Create the frontend environment file.
+
+**Windows:**
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn backend.app:app --reload --host 127.0.0.1 --port 8000
+Copy-Item .env.example .env
 ```
 
-Start the frontend in a second terminal:
+**macOS / Linux:**
 
-```powershell
-Set-Location frontend
+```bash
+cp .env.example .env
+```
+
+Return to the project root:
+
+```bash
+cd ..
+```
+
+---
+
+## 🔐 Environment Configuration
+
+Configure the local environment using the provided `.env.example` templates.
+
+| Variable | Purpose |
+|---|---|
+| `SECRET_KEY` | JWT signing configuration |
+| `ENV` | Application environment |
+| `DATABASE_URL` | Database connection configuration |
+| `CORS_ORIGINS` | Allowed frontend origins |
+| `OPENAI_API_KEY` | Optional AI meal generation |
+| `EMAIL_PROVIDER` | Email service configuration |
+| `VITE_API_URL` | Frontend API base URL |
+
+Additional email integration settings are available in the environment template.
+
+Generate a unique application secret using:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(32))"
+```
+
+Keep environment-specific configuration and credentials in local environment files.
+
+---
+
+## 🚀 Running the Application
+
+### Start the Backend
+
+From the project root, with the virtual environment activated:
+
+```bash
+python run_backend.py
+```
+
+Alternatively:
+
+```bash
+python -m uvicorn backend.app:app --reload --host 127.0.0.1 --port 8000
+```
+
+### Start the Frontend
+
+Open a second terminal:
+
+```bash
+cd frontend
 npm run dev
 ```
 
-The cross-platform-independent Windows convenience scripts are `START.bat` and `START.ps1`; each opens the backend and frontend in separate terminals.
+### Application URLs
 
-- Frontend: <http://localhost:5173>
-- Backend health: <http://localhost:8000/health>
-- Interactive backend API documentation: <http://localhost:8000/docs>
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:8000 |
+| API Documentation | http://localhost:8000/docs |
+| Health Check | http://localhost:8000/health |
 
-The backend initializes the SQLAlchemy metadata on startup. It does not require the existing local database to contain user data. The current user and meal-plan flows are in-memory and are not persisted to SQLite.
+Windows users can also use `START.bat` or `START.ps1` to launch the application.
 
-## Optional ML service
+---
 
-The `ml` directory contains model/helper code and a separate FastAPI application intended for port 8001. It is not needed to run the main app. Its current API cannot be launched because `ml/src/api/predict.py` and `ml/src/api/healthcheck.py` do not yet define the routers imported by `ml/app.py`. The model helper modules include demo/heuristic behavior; no trained model artifacts are included. Do not treat this service as production-ready.
+## 📡 API Overview
 
-## Tests and checks
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Application health check |
+| POST | `/api/auth/signup` | User registration |
+| POST | `/api/auth/login` | User login |
+| POST | `/api/questionnaire/submit` | Submit dietary questionnaire |
+| GET | `/api/user/profile` | Retrieve user profile |
+| POST | `/api/generate-plan` | Generate a meal plan |
+| POST | `/api/swap-meal` | Replace an individual meal |
+| POST | `/api/email-plan` | Share a meal plan via email |
+| GET | `/api/v1/features` | Retrieve application features |
 
-From the project root, with the backend virtual environment activated:
+Interactive API documentation is available through FastAPI Swagger UI at `/docs`.
 
-```powershell
+---
+
+## 🤖 AI Integration
+
+FoodGene integrates generative AI into its meal-planning workflow.
+
+The meal generation process considers:
+
+- Dietary preferences
+- Allergy information
+- Daily calorie targets
+- Protein, carbohydrate, and fat targets
+- Individual nutrition requirements
+
+The application processes these inputs to generate structured meal plans and grocery lists.
+
+A sample meal-plan mode is available for exploring the application without configuring an external AI service.
+
+---
+
+## 💻 Engineering Highlights
+
+- Full-stack application development
+- REST API design and integration
+- Pydantic-based request validation
+- JWT-based authentication workflows
+- Argon2 password hashing
+- Modular application services
+- React state management
+- Environment-based configuration
+- CORS configuration
+- External AI service integration
+- Email service integration
+- Structured JSON data processing
+- Interactive API documentation
+
+---
+
+## 🧪 Development Checks
+
+Backend tests:
+
+```bash
 python -m pytest backend/tests
 ```
 
-Frontend checks:
+Frontend production build:
 
-```powershell
-Set-Location frontend
+```bash
+cd frontend
 npm run build
-npm test -- --passWithNoTests
 ```
 
-The Jest setup is present, but there are currently no frontend Jest test cases. The TypeScript project check can be run with `npx tsc --build`; existing TypeScript errors are listed under known limitations.
+---
 
-## Known limitations
+## 🌱 Future Development
 
-- The signup, questionnaire, and login workflow has a known integration issue and needs a dedicated follow-up; this cleanup does not redesign authentication.
-- Account and plan state is in-memory and is lost on restart.
-- Some scanner, crop-yield, profile, food-request, and research-summary API responses are mock/demo implementations.
-- The scanner endpoint currently has no authentication dependency; its existing tests also expect a different request/response contract and fail.
-- Meal generation without an OpenAI key returns sample content; AI output is not clinically validated.
-- The standalone ML API is incomplete and does not currently start.
-- Existing TypeScript errors prevent a clean `tsc --build`, although the Vite production build succeeds.
-- `npm audit --omit=dev` is clean; the full audit still reports moderate issues in the development/test dependency tree. No forced downgrade of Jest was applied.
-- This prototype has not been assessed for production deployment or handling real health data.
+- Persistent user and meal-plan storage
+- Authentication and authorization enhancements
+- Expanded nutritional recommendation capabilities
+- Food recognition and image-based analysis
+- Agricultural prediction workflows
+- Improved AI response validation
+- Expanded automated test coverage
+- Deployment and scalability improvements
 
-## Security and Git history
+---
 
-The current environment template previously contained non-placeholder mail credentials and was committed. Those credentials should be rotated even though the working template has been sanitized. Removing them from the current files does not remove them from Git history. Before making the repository public, review the history and arrange credential-history cleanup with repository collaborators; history rewriting and force-pushing are intentionally not performed by this cleanup.
+## 📌 Project Scope
+
+FoodGene is a full-stack academic prototype exploring the intersection of software engineering, artificial intelligence, and personalized nutrition.
+
+The project focuses on building interactive user experiences, integrating backend services, and exploring AI-assisted food-planning workflows.
+
+Nutrition-related outputs are informational and are not intended to replace professional medical or dietary advice.
+
+---
+
+<p align="center">
+  <b>FoodGene — Bringing technology and intelligent nutrition planning together.</b>
+</p>
